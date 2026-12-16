@@ -3,7 +3,7 @@
 An experimental, Python-first framework for creating Warli-inspired animated films using Blender. The first reference production is **The Little Seed**, a dialogue-free 120-second film about patience and intergenerational kindness.
 
 ## Status
-Pre-alpha: geometric asset library and camera-only example implemented on the development branch. Static village rendered successfully by the maintainer on Blender 4.0.2 with denoising disabled; camera animation awaits verification.
+Pre-alpha: lessons 1–9 implemented on the development branch. Early exercises rendered locally; later integration tests and visual review remain pending.
 
 ## Goals
 - Reusable geometric assets, articulated characters, camera choreography and environmental effects.
@@ -20,6 +20,13 @@ Pre-alpha: geometric asset library and camera-only example implemented on the de
 - [First exercise](examples/01-village-sunrise/README.md)
 - [Lesson 1: geometry](docs/tutorials/01-geometric-assets.md)
 - [Lesson 2: camera animation](docs/tutorials/02-camera-animation.md)
+- [Lesson 3: environment animation](docs/tutorials/03-environment-animation.md)
+- [Lesson 4: character construction](docs/tutorials/04-character-construction.md)
+- [Lesson 5: walking animation](docs/tutorials/05-walking-animation.md)
+- [Lesson 6: running animation](docs/tutorials/06-running-animation.md)
+- [Lesson 7: stopping and turning](docs/tutorials/07-stopping-and-turning.md)
+- [Lesson 8: kneeling animation](docs/tutorials/08-kneeling-animation.md)
+- [Lesson 9: picking up seed](docs/tutorials/09-picking-up-seed.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Planned toolchain
