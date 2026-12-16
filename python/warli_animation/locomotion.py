@@ -118,3 +118,140 @@ def camera_follow(camera, character, walk=Walk(), *, first=1, lead=.7):
     start = curve.evaluate(first)+lead
     end = curve.evaluate(first+walk.frames-1)+lead
     horizontal_pan(camera,start,end,first=first,last=first+walk.frames-1)
+
+
+@dataclass(frozen=True)
+class RunTransition:
+    """Six-second gait schedule, sampled at 24 fps by default."""
+    fps: int = 24
+
+    def __post_init__(self):
+        if type(self.fps) is not int or self.fps < 12:
+            raise ValueError("fps must be an integer >= 12")
+
+    @property
+    def frames(self):
+        return 6*self.fps
+
+
+def run_weight(t):
+    """Smooth walk/run blend: walk 0–1, run 2–4, walk 5–6."""
+    if not isfinite(t):
+        raise ValueError("finite time required")
+    u = max(0,min(1,t-1,5-t))
+    return u*u*(3-2*u)
+
+
+def gait_phase(t):
+    """Integral of cadence: 2/3 cycles/s walking, 1.5 running."""
+    def integral(u):
+        u = max(0,min(1,u))
+        return u**3-.5*u**4
+    area = integral(t-1)+max(0,min(2,t-2))+(.5-integral(5-t))
+    return 2*t/3+(1.5-2/3)*area
+
+
+def gait_distance(t):
+    """Integral of speed: .20 to .48 body heights per second."""
+    return .20*t+.28*(gait_phase(t)-2*t/3)/(1.5-2/3)
+
+
+def phase_time(p):
+    """Invert monotonic phase, including anchors outside the shot."""
+    lo,hi = -10-abs(p)*2,10+abs(p)*2
+    for _ in range(48):
+        mid = (lo+hi)/2
+        if gait_phase(mid)<p:
+            lo=mid
+        else:
+            hi=mid
+    return (lo+hi)/2
+
+
+def transition_foot(t,side):
+    """Fixed world anchors; duty factor falls from .5 to .36."""
+    from math import floor
+    if side not in ("L","R"):
+        raise ValueError("invalid side")
+    shift = 0 if side=="L" else .5
+    phase = gait_phase(t)+shift
+    k = floor(phase)
+    p = phase-k
+    start = phase_time(k-shift)
+    weight = run_weight(start)
+    duty = .5-.14*weight
+    def anchor(n):
+        a = phase_time(n-shift)
+        b = phase_time(n-shift+.5-.14*run_weight(a))
+        return JOINTS["hip_"+side][1][0]+(gait_distance(a)+gait_distance(b))/2
+    x = anchor(k)
+    if p<=duty:
+        return x,.015,True
+    s = (p-duty)/(1-duty)
+    ease = s*s*(3-2*s)
+    return x+(anchor(k+1)-x)*ease,.015+(.045+.035*weight)*sin(pi*s)**2,False
+
+
+def transition_sample(t):
+    """Continuous gait phase, planted feet, waist lean and airborne lift."""
+    from .joints import rotate
+    if not isfinite(t) or not 0<=t<=6:
+        raise ValueError("time outside shot")
+    w = run_weight(t)
+    phase = gait_phase(t)
+    x = gait_distance(t)
+    feet = {side:transition_foot(t,side) for side in ("L","R")}
+    # Raise the root during flight, bounded by the lower foot's lift.
+    flight = min(f[1]-.015 for f in feet.values())
+    z = -.065-.008*cos(4*pi*phase)+.7*flight
+    lean = -12*w
+    angles = {"waist":lean}
+    for side,(fx,fz,contact) in feet.items():
+        hx,hz = rotate(JOINTS["hip_"+side][1],lean)
+        a,b = solve_leg((fx-x-hx,fz-z-.46-hz),
+                        JOINTS["knee_"+side][1],JOINTS["ankle_"+side][1])
+        angles["hip_"+side] = a-lean
+        angles["knee_"+side] = b
+        angles["ankle_"+side] = -a-b
+        swing = cos(2*pi*phase+(0 if side=="L" else pi))
+        angles["shoulder_"+side] = -(25+15*w)*swing
+        angles["elbow_"+side] = 12+48*w+8*swing
+    return (x,z),angles
+
+
+def animate_transition(character, config=RunTransition(), *, first=1):
+    """Bake a neutral rig using the variable-speed gait."""
+    root = character.root
+    if any(j.animation_data for j in character.joints.values()):
+        raise ValueError("use a fresh character")
+    h = root.scale.x
+    if h<=0 or any(abs(v-h)>1e-6 for v in root.scale):
+        raise ValueError("uniform positive scale required")
+    origin = root.location.copy()
+    samples = [transition_sample(i/config.fps) for i in range(config.frames)]
+    for i,((x,z),angles) in enumerate(samples):
+        frame = first+i
+        root.location = (origin.x+h*x,origin.y,origin.z+h*z)
+        root.keyframe_insert(data_path="location",frame=frame)
+        for name,angle in angles.items():
+            key_joint(character.joints[name],frame,angle)
+    for joint in character.joints.values():
+        if joint.animation_data and joint.animation_data.action:
+            for curve in joint.animation_data.action.fcurves:
+                for key in curve.keyframe_points:
+                    key.interpolation="LINEAR"
+    return first+config.frames-1
+
+
+def camera_follow_sampled(camera,character,*,first=1,last=144,lead=.7):
+    """Track nonlinear horizontal motion at each frame."""
+    if camera.animation_data or last<=first:
+        raise ValueError("fresh camera and valid range required")
+    curve = next(c for c in character.root.animation_data.action.fcurves
+                 if c.data_path=="location" and c.array_index==0)
+    for frame in range(first,last+1):
+        camera.location.x = curve.evaluate(frame)+lead
+        camera.keyframe_insert(data_path="location",index=0,frame=frame)
+    for c in camera.animation_data.action.fcurves:
+        for key in c.keyframe_points:
+            key.interpolation="LINEAR"
