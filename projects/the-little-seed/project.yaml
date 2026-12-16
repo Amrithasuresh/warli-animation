@@ -1,0 +1,14 @@
+id: the-little-seed
+title: The Little Seed
+status: draft
+style: warli-inspired-v1
+duration_seconds: 120
+fps: 24
+width: 1920
+height: 1080
+total_frames: 2880
+dialogue: false
+characters: characters.yaml
+shots: shot-list.yaml
+screenplay: screenplay.md
+storyboard_target_panels: 40
