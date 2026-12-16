@@ -69,6 +69,8 @@ def stop_sample(t,config=StopNotice()):
     z=(-.055-.012*cos(4*pi*t/1.5))*(1-settle)-.035*settle
     angles=attention_pose(t,config.target_x)
     lean=angles["waist"]
+    # Lower the pelvis during the attention lean to preserve leg reach.
+    z -= .025*smoothstep(t-3)
     for side in ("L","R"):
         fx,fz=stop_foot(t,side)
         hx,hz=rotate(JOINTS["hip_"+side][1],lean)
