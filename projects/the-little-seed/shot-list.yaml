@@ -1,0 +1,185 @@
+fps: 24
+duration_seconds: 120
+interval_convention: half-open seconds, inclusive global frames
+status: draft
+shots:
+  - id: SH001
+    title: "Village sunrise"
+    start_seconds: 0
+    end_seconds: 6
+    duration_seconds: 6
+    frame_start: 1
+    frame_end: 144
+    camera: "wide pan"
+    characters: []
+    action: "Static village; later animate sun and birds"
+  - id: SH002
+    title: "Boy walking"
+    start_seconds: 6
+    end_seconds: 12
+    duration_seconds: 6
+    frame_start: 145
+    frame_end: 288
+    camera: "lateral tracking"
+    characters: ["C01"]
+    action: "Carry pot along path"
+  - id: SH003
+    title: "Notice seed"
+    start_seconds: 12
+    end_seconds: 17
+    duration_seconds: 5
+    frame_start: 289
+    frame_end: 408
+    camera: "medium"
+    characters: ["C01"]
+    action: "Stop and look down"
+  - id: SH004
+    title: "Pick up seed"
+    start_seconds: 17
+    end_seconds: 21
+    duration_seconds: 4
+    frame_start: 409
+    frame_end: 504
+    camera: "insert"
+    characters: ["C01"]
+    action: "Set pot down; kneel; pick seed"
+  - id: SH005
+    title: "Examine seed"
+    start_seconds: 21
+    end_seconds: 26
+    duration_seconds: 5
+    frame_start: 505
+    frame_end: 624
+    camera: "reaction"
+    characters: ["C01"]
+    action: "Lift seed; retrieve pot; leave"
+  - id: SH006
+    title: "Plant seed"
+    start_seconds: 26
+    end_seconds: 34
+    duration_seconds: 8
+    frame_start: 625
+    frame_end: 816
+    camera: "close"
+    characters: ["C01"]
+    action: "Dig, plant, cover, water"
+  - id: SH007
+    title: "Passing days"
+    start_seconds: 34
+    end_seconds: 44
+    duration_seconds: 10
+    frame_start: 817
+    frame_end: 1056
+    camera: "fixed wide"
+    characters: ["C01"]
+    action: "Repeated visits; no growth"
+  - id: SH008
+    title: "Last drop"
+    start_seconds: 44
+    end_seconds: 49
+    duration_seconds: 5
+    frame_start: 1057
+    frame_end: 1176
+    camera: "extreme close"
+    characters: ["C01"]
+    action: "Tilt pot; last drop"
+  - id: SH009
+    title: "Disappointment"
+    start_seconds: 49
+    end_seconds: 56
+    duration_seconds: 7
+    frame_start: 1177
+    frame_end: 1344
+    camera: "slow push-in"
+    characters: ["C01"]
+    action: "Lower shoulders; sit"
+  - id: SH010
+    title: "Elder approaches"
+    start_seconds: 56
+    end_seconds: 63
+    duration_seconds: 7
+    frame_start: 1345
+    frame_end: 1512
+    camera: "medium two-shot"
+    characters: ["C01","C02"]
+    action: "Approach and kneel"
+  - id: SH011
+    title: "Water exchange"
+    start_seconds: 63
+    end_seconds: 72
+    duration_seconds: 9
+    frame_start: 1513
+    frame_end: 1728
+    camera: "two-shot"
+    characters: ["C01","C02"]
+    action: "Fill cup; offer; accept; water; hand on shoulder"
+  - id: SH012
+    title: "Clouds gather"
+    start_seconds: 72
+    end_seconds: 78
+    duration_seconds: 6
+    frame_start: 1729
+    frame_end: 1872
+    camera: "vertical pan"
+    characters: []
+    action: "Clouds gather"
+  - id: SH013
+    title: "Rain"
+    start_seconds: 78
+    end_seconds: 86
+    duration_seconds: 8
+    frame_start: 1873
+    frame_end: 2064
+    camera: "wide"
+    characters: ["C01"]
+    action: "Rain; boy watches window"
+  - id: SH014
+    title: "Seedling"
+    start_seconds: 86
+    end_seconds: 91
+    duration_seconds: 5
+    frame_start: 2065
+    frame_end: 2184
+    camera: "close"
+    characters: []
+    action: "Shoot emerges"
+  - id: SH015
+    title: "Discovery"
+    start_seconds: 91
+    end_seconds: 97
+    duration_seconds: 6
+    frame_start: 2185
+    frame_end: 2328
+    camera: "medium"
+    characters: ["C01"]
+    action: "Run; stop; kneel; butterfly"
+  - id: SH016
+    title: "Tree growth"
+    start_seconds: 97
+    end_seconds: 104
+    duration_seconds: 7
+    frame_start: 2329
+    frame_end: 2496
+    camera: "fixed time-lapse"
+    characters: []
+    action: "Seasons and years pass"
+  - id: SH017
+    title: "Kindness returned"
+    start_seconds: 104
+    end_seconds: 114
+    duration_seconds: 10
+    frame_start: 2497
+    frame_end: 2736
+    camera: "two-shot"
+    characters: ["C03","C04"]
+    action: "Adult offers cup to girl"
+  - id: SH018
+    title: "Final painting"
+    start_seconds: 114
+    end_seconds: 120
+    duration_seconds: 6
+    frame_start: 2737
+    frame_end: 2880
+    camera: "pull-back"
+    characters: ["C03","C04"]
+    action: "Reveal painting; title; fade"
