@@ -22,6 +22,8 @@ camera_data.ortho_scale=14
 scene.camera=camera
 scene.render.engine="CYCLES"
 scene.cycles.samples=8
+# Flat emission artwork does not require OIDN.
+scene.cycles.use_denoising=False
 scene.view_settings.view_transform="Standard"
 scene.render.resolution_x=1920
 scene.render.resolution_y=1080
