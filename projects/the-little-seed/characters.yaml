@@ -1,0 +1,33 @@
+characters:
+  - id: C01
+    name: Little boy
+    age: 7
+    relative_height: 70
+    silhouette: narrow opposing triangles
+    identifier: three hair strokes
+    movement: curious, energetic, patient
+    props: [PROP001, PROP002]
+  - id: C02
+    name: Elderly woman
+    age: 70
+    relative_height: 90
+    silhouette: wider lower triangle, slight forward lean
+    identifier: large hair bun
+    movement: slow, gentle
+    props: [PROP002, PROP003]
+  - id: C03
+    name: Adult boy
+    age: 30
+    relative_height: 100
+    silhouette: broad shoulders, long limbs
+    identifier: three hair strokes, diagonal torso marking
+    movement: calm, deliberate
+    props: [PROP003]
+  - id: C04
+    name: Little girl
+    age: 6
+    relative_height: 65
+    silhouette: small lower triangle with border
+    identifier: small hair bun
+    movement: curious, playful
+    props: [PROP001]
