@@ -1,7 +1,7 @@
 # Lesson 1 — Draw a village with Python
 
 ## Setup (Linux/macOS)
-Install Git, Python 3.11+ and Blender 4.5 LTS. Ensure blender is on PATH (or use its full executable path).
+Install Git, Python 3.11+ and Blender 4.0.2 (static render confirmed by maintainer; newer versions require verification). Ensure blender is on PATH (or use its full executable path).
 
     git clone https://github.com/Amrithasuresh/warli-animation.git
     cd warli-animation
@@ -35,6 +35,7 @@ geometry.py returns lists of points. blender_assets.py maps points to 3D vertice
 5. Run tests after changes; compare the still render with the style guide.
 
 ## Troubleshooting
+The Cycles example disables denoising to support Linux builds without OpenImageDenoise. If you see an OIDN error, update your checkout or set scene.cycles.use_denoising = False.
 ModuleNotFoundError for bpy: run the script with Blender, not system Python. Missing warli_animation: run from repository root and set PYTHONPATH=python for unit tests. Black or missing render: inspect camera orientation, scene collection and render logs. If blender is not found, use the executable's full path.
 
 ## Limitations
