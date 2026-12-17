@@ -1,4 +1,4 @@
-"""Reusable articulated Warli-inspired boy; no armature required."""
+"""Reusable articulated Warli-inspired humans; no armature required."""
 from dataclasses import dataclass
 from math import isfinite
 from .joints import create_joint, set_joint_angle, key_joint
@@ -30,8 +30,10 @@ class Character:
     joints: dict
 
 
-def create_character(name="C01", *, parent, origin=(0,0), height=1.4):
-    """Build a boy with local joint coordinates; height in scene units."""
+def create_character(name="C01", *, parent, origin=(0,0), height=1.4, style="boy"):
+    """Build a human with shared local joints; height is in scene units."""
+    if style not in ("boy", "elder"):
+        raise ValueError("unknown character style")
     if not isfinite(height) or height <= 0:
         raise ValueError("height must be finite and positive")
     from .blender_assets import group, create_circle, create_triangle, create_line
@@ -50,13 +52,17 @@ def create_character(name="C01", *, parent, origin=(0,0), height=1.4):
     def stroke(label,a,b,width=.018):
         return attach(create_line(name+"."+label+".stroke",a,b,width,collection=col),label)
 
+    skirt = .17 if style == "elder" else .12
     for a,b,c in [((0,0),(-.145,.22),(.145,.22)),
-                  ((0,0),(-.12,-.20),(.12,-.20))]:
+                  ((0,0),(-skirt,-.20),(skirt,-.20))]:
         attach(create_triangle(name+".torso",a,b,c,collection=col),"waist")
     stroke("neck",(0,0),(0,.12))
     attach(create_circle(name+".head.disk",(0,0),.085,collection=col),"head")
-    for x in (-.035,0,.035):
-        stroke("head",(x,.075),(x,.15),.012)
+    if style == "elder":
+        attach(create_circle(name+".head.bun",(-.074,.095),.055,collection=col),"head")
+    else:
+        for x in (-.035,0,.035):
+            stroke("head",(x,.075),(x,.15),.012)
     for label,(ancestor,offset) in JOINTS.items():
         if label.startswith(("elbow","wrist","knee","ankle")):
             stroke(ancestor,(0,0),offset)
@@ -64,6 +70,11 @@ def create_character(name="C01", *, parent, origin=(0,0), height=1.4):
         attach(create_circle(name+".hand."+side,(0,0),.018,collection=col),"wrist_"+side)
         stroke("ankle_"+side,(0,0),(.055*sign,0),.03)
     return Character(col,root,joints)
+
+
+def create_elder(*, parent, origin=(0,0), height=1.8):
+    """C02: same joint topology, wider lower triangle and large hair bun."""
+    return create_character("C02", parent=parent, origin=origin, height=height, style="elder")
 
 
 def set_pose(character, angles):
