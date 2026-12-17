@@ -59,6 +59,9 @@ def pickup_sample(t):
         v=smoothstep(t-5)
         offset=(.16+.03*v,-.12+.14*v)
         target=tuple(s+(g-h)*(1-q)+o*q for s,g,h,o in zip(shoulder,SEED,grasp,offset))
+    # At the ownership switch use the exact authored ground coordinate.
+    if t == 3:
+        target = SEED
     angles["shoulder_R"],angles["elbow_R"]=hand_angles(shoulder,target,lean)
     return root,angles,SEED if t<3 else target,"ground" if t<3 else "held"
 
