@@ -3,7 +3,7 @@
 An experimental, Python-first framework for creating Warli-inspired animated films using Blender. The first reference production is **The Little Seed**, a dialogue-free 120-second film about patience and intergenerational kindness.
 
 ## Status
-Pre-alpha: lessons 1–10 implemented on the development branch. Python unit tests and Blender 4.3.2 smoke tests pass; exact Blender 4.0.2 compatibility and final visual review remain pending.
+Pre-alpha: lessons 1–11 implemented on the development branch. Python unit tests and Blender 4.3.2 smoke tests pass; exact Blender 4.0.2 compatibility and final visual review remain pending.
 
 ## Goals
 - Reusable geometric assets, articulated characters, camera choreography and environmental effects.
@@ -28,6 +28,7 @@ Pre-alpha: lessons 1–10 implemented on the development branch. Python unit tes
 - [Lesson 8: kneeling animation](docs/tutorials/08-kneeling-animation.md)
 - [Lesson 9: picking up seed](docs/tutorials/09-picking-up-seed.md)
 - [Lesson 10: carrying seed](docs/tutorials/10-carrying-seed.md)
+- [Lesson 11: planting and watering](docs/tutorials/11-planting-and-watering.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Planned toolchain
